@@ -1,0 +1,22 @@
+classDiagram
+    class tennis_scorer {
+        <<module>>
+        -RULES
+        +get_score(p1_score, p2_score, p1_name, p2_name) str
+    }
+    class Player {
+        <<value object>>
+        +name: str
+        +points: int
+    }
+    class ScoringRule {
+        <<abstract>>
+        +applies_to(first, second)* bool
+        +describe(first, second)* str
+    }
+    ScoringRule <|-- EqualScoreRule
+    ScoringRule <|-- EndgameRule
+    ScoringRule <|-- InPlayRule
+    tennis_scorer o-- "3" ScoringRule : tries in order
+    tennis_scorer ..> Player : creates
+    ScoringRule ..> Player : reads
