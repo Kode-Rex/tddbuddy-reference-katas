@@ -21,13 +21,10 @@ def _equal_score(score):
 
 def _endgame_score(p1_score, p2_score, p1_name, p2_name):
     point_difference = p1_score - p2_score
-    if point_difference == 1:
-        return "Advantage " + p1_name
-    if point_difference == -1:
-        return "Advantage " + p2_name
-    if point_difference >= 2:
-        return "Win for " + p1_name
-    return "Win for " + p2_name
+    leader = p1_name if point_difference > 0 else p2_name
+    if abs(point_difference) == 1:
+        return "Advantage " + leader
+    return "Win for " + leader
 
 
 def _in_play_score(p1_score, p2_score):
