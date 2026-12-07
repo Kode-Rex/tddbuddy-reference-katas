@@ -5,11 +5,7 @@ ENDGAME_THRESHOLD = 4
 
 def get_score(p1_score, p2_score, p1_name, p2_name):
     if p1_score == p2_score:
-        if p1_score >= DEUCE_THRESHOLD:
-            return "Deuce"
-        if p1_score < 0:
-            return ""
-        return POINT_NAMES[p1_score] + "-All"
+        return _equal_score(p1_score)
     if p1_score >= ENDGAME_THRESHOLD or p2_score >= ENDGAME_THRESHOLD:
         point_difference = p1_score - p2_score
         if point_difference == 1:
@@ -20,3 +16,11 @@ def get_score(p1_score, p2_score, p1_name, p2_name):
             return "Win for " + p1_name
         return "Win for " + p2_name
     return POINT_NAMES[p1_score] + "-" + POINT_NAMES[p2_score]
+
+
+def _equal_score(score):
+    if score >= DEUCE_THRESHOLD:
+        return "Deuce"
+    if score < 0:
+        return ""
+    return POINT_NAMES[score] + "-All"
